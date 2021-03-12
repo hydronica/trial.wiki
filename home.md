@@ -1,4 +1,9 @@
-# Getting Started Template 
+# Trial Guide 
+- [[Definitions]]
+- [[Comparers]]
+- [[Helpers]]
+
+## Trial Template 
 ``` go 
 fn := func(in trial.Input) (interface{}, error) {
     // TODO: setup test case, call routine and return result
@@ -33,7 +38,7 @@ func TestAdd(t *testing.T) {
       Expected: 3,
   }
   trial.New(fn, cases).Test(t)
-  }
+}
 
   // Output: PASS: "Add two numbers"
 ```
@@ -42,21 +47,21 @@ func TestAdd(t *testing.T) {
 
 ``` go
 func TestStrconv_Itoa(t *testing.T)
-testFn := func(in Input) (interface{}, error) {
+ testFn := func(in Input) (interface{}, error) {
     return strconv.Itoa(in.Int())
-}
+  }
 
-cases :=trial.Cases{
-  "valid int":{
-    Input: "12",
-    Expected: 12,
-  },
-  "invalid int": {
-    Input: "1abe",
-    ShouldErr: true,
-  },
-}
-trial.New(fn, cases).Test(t)
+  cases :=trial.Cases{
+    "valid int":{
+      Input: "12",
+      Expected: 12,
+    },
+    "invalid int": {
+      Input: "1abe",
+      ShouldErr: true,
+    },
+  }
+  trial.New(fn, cases).Test(t)
 }
 
 // Output: PASS: "valid int"
