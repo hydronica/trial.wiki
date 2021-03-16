@@ -3,6 +3,8 @@ This collection of functions are provided to make help with the initialization a
 
 Table of Contents 
 1. [Captures](#capture)
+2. [Time](#time)
+3. [Pointers](#pointer)
 
 ## Output Capturing <a name="capture"/>
 A capture is used to redirect and store messaging being logged or printed. This is helpful when verifying logging behaves as expected or to mute excessive log messages during testing. 
@@ -42,7 +44,7 @@ Note: log is reset to write to stderr
   c.ReadLines() // []string{"hello","world"}
 ```
 
-## Time Parsing
+## Time Parsing <a name="time"/>
 useful to getting predefined times without having to do an error check. Invalid time parsing with result in a panic instead of an error. 
 
 - **TimeHour(s string)** - uses format "2006-01-02T15"
@@ -51,7 +53,7 @@ useful to getting predefined times without having to do an error check. Invalid 
 - **Times(layout string, values ...string)**
 - **TimeP(layout string, s string)** returns a *time.Time
 
-## Pointer init
+## Pointer init <a name="pointer"/>
 
 convenience functions for initializing a pointer to a basic type
 
