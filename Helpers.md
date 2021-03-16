@@ -53,6 +53,12 @@ useful to getting predefined times without having to do an error check. Invalid 
 - **Times(layout string, values ...string)**
 - **TimeP(layout string, s string)** returns a *time.Time
 
+``` go 
+v := struct{
+   Time time.Time
+}{Time: trial.TimeDay("2020-02-15")}
+```
+
 ## Pointer init <a name="pointer"/>
 
 convenience functions for initializing a pointer to a basic type
