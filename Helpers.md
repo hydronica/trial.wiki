@@ -45,7 +45,7 @@ Note: log is reset to write to stderr
 ```
 
 ## Time Parsing <a name="time"/>
-useful to getting predefined times without having to do an error check. Invalid time parsing with result in a panic instead of an error. 
+useful to getting predefined times without having to do an error check. Invalid time parsing will result in a panic instead of an error. 
 
 - **TimeHour(s string)** - uses format "2006-01-02T15"
 - **TimeDay(s string)** - uses format "2006-01-02"
