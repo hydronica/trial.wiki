@@ -21,7 +21,7 @@ trial.New(fn,cases).Test(t)
 
 ## Examples 
 
-#### Test a simple add method
+#### Test an addition function
 
 ``` go
 func Add(i1, i2 int) int {
@@ -99,4 +99,6 @@ func TestDivide(t *testing.T) {
 // FAIL: "6/2"
 // PASS: "divide by zero"
 ```
+
+### test json.Unmarshal 
 
