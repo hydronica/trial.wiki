@@ -25,7 +25,7 @@
   2. Update the **result** interface to type B, result of function
   3. Add type definition to **Cases** `Cases[A,B]{}`
 
-**Multi-variable function
+**Multi-variable function**
   1. Convert the **args** into a multi variable type A
      - an input struct containing all required values `struct{I int; B float64}` [example](https://github.com/hydronica/trial/wiki#test-divide-method)
      - a slice of the values. ex: `[]int` [example](https://github.com/hydronica/trial/wiki#test-divide-method)
