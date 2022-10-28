@@ -33,3 +33,39 @@
   2. Update the **result** interface to type B, result of function
   3. Add type definition to **Cases** `Cases[A,B]{}`
   4. It may be required to change the `Input` field of each to the type A
+
+
+``` go 
+
+func Add(i1, i2 int) int {
+	return i1 + i2
+}
+
+func TestAdd(t *testing.T) {
+	testFn := func(in trial.Input) (int, error) {
+		return Add(in.Slice(0).Int(), in.Slice(1).Int()), nil
+	}
+	cases := trial.Cases[trial.Input, int]{
+		"Add two numbers": {
+			Input:    trial.Args(1, 2),
+			Expected: 3,
+		},
+	}
+	trial.New(testFn, cases).Test(t)
+}
+
+func TestAddUpdated(t *testing.T) {
+	testFn := func(args trial.Input) (int, error) {
+		return Add(args.Slice(0).Int(), args.Slice(1).Int()), nil
+	}
+	cases := trial.Cases[trial.Input, int]{
+		"Add two numbers": {
+			Input:    trial.Args(1, 2),
+			Expected: 3,
+		},
+	}
+	trial.New(testFn, cases).Test(t)
+
+}
+
+```
