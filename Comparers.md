@@ -22,8 +22,9 @@ Customize the use of cmp.Equal with options:
 type Example struct {
   Field1     int
   Field2     int
-  Timestamp  time.Time
-  LastUpdate time.Time
+  ignoreMe   string    // ignored unexported
+  Timestamp  time.Time // ignored field
+  LastUpdate time.Time // ignored field
 }
 
 trial.New(fn, cases).Comparer(
