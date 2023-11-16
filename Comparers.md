@@ -17,6 +17,22 @@ Customize the use of cmp.Equal with options:
   - `EquateEmpty`- **[default: Equal]** a nil map or slice is equal to an empty one (len is zero)
   - `IgnoreTypes(values ...interface{})` - ignore all types of the values passed in. Ex: IgnoreTypes(int64(0), float32(0.0)) ignore int64 and float32
   - `ApproxTime(d time.Duration)` - approximates time values to to the nearest duration. 
+``` go
+// example struct that is compared to expected
+type Example struct {
+  Field1     int
+  Field2     int
+  Timestamp  time.Time
+  LastUpdate time.Time
+}
+
+trial.New(fn, cases).Comparer(
+  trial.EqualOpt(
+    trial.IgnoreAllUnexported,
+    trial.IgnoreFields("Timestamp","LastUpdate")),
+).SubTest(t)
+```
+
 
 ## Contains <a name="contains"/>
 
