@@ -5,13 +5,14 @@
 
 ## Trial Template 
 ``` go 
-fn := func(in trial.Input) (interface{}, error) {
+type input struct {}
+fn := func(in input) (any, error) {
     // TODO: setup test case, call routine and return result
     return nil, nil
 }
-cases := trail.Cases{
+cases := trail.Cases[input,any]{
     "default": {
-        Input:    123,
+        Input:    input{},
         Expected: 1,
     },
 }
